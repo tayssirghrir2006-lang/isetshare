@@ -1,0 +1,68 @@
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>ISET Share <span class="highlight">TN</span></h1>
+    <p class="subtitle">Plateforme Nationale Collaborative de Partage Académique</p>
+    <p class="description">
+      Rejoignez la communauté des étudiants des ISET de Tunisie et accédez à des centaines 
+      de ressources pédagogiques partagées.
+    </p>
+    
+    <!-- Boutons si NON connecté -->
+    <div class="hero-actions" *ngIf="!(authService.user$ | async)">
+      <a routerLink="/auth/register" class="btn btn-primary">Commencer gratuitement</a>
+    </div>
+    
+    <!-- Message de bienvenue si connecté -->
+    <div *ngIf="authService.user$ | async as user" class="welcome-user">
+      <p>Bonjour <strong>{{ user.firstName }}</strong> !</p>
+      <a routerLink="/documents/list" class="btn btn-primary">Explorer les documents</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number">13</span>
+        <span class="stat-label">ISETs</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">9</span>
+        <span class="stat-label">Départements</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">∞</span>
+        <span class="stat-label">Ressources</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+  <h2 class="section-title">Pourquoi utiliser ISET Share ?</h2>
+  <div class="features-grid">
+    <div class="feature-card" *ngFor="let f of features">
+      <h3>{{ f.title }}</h3>
+      <p>{{ f.desc }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- How it Works -->
+<section class="how-it-works">
+  <h2 class="section-title">Comment ça marche ?</h2>
+  <div class="steps-container">
+    <div class="step" *ngFor="let s of steps">
+      <div class="step-number">{{ s.num }}</div>
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.desc }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ISETs Section -->
+<section class="isets-section">
+  <h2 class="section-title">Nos ISETs partenaires</h2>
+  <div class="isets-grid">
+    <div class="iset-badge" *ngFor="let iset of isets">{{ iset }}</div>
+  </div>
+</section>

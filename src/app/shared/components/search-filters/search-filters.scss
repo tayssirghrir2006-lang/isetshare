@@ -1,0 +1,174 @@
+/* =========================================
+   FILTRES DE RECHERCHE - ISET SHARE TN
+   Palette : #427AB5 | #406AAF | #F7DD7D | #FFE8BE
+   Aucune variable CSS - valeurs en dur
+   ========================================= */
+
+/* 1. CONTENEUR PRINCIPAL */
+.filters-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  padding: 1.25rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(64, 106, 175, 0.08);
+  border: 1px solid #e5e7eb;
+}
+
+/* 2. CONTRÔLES (SELECT & INPUT) */
+.filters-form select,
+.filters-form input[type="number"] {
+  flex: 1;
+  min-width: 180px;
+  height: 46px;
+  padding: 0 1rem;
+  font-size: 0.95rem;
+  color: #1e293b;
+  background: #f9fafb;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  appearance: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+/* Flèche personnalisée pour les selects */
+.filters-form select {
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+
+/* États Hover & Focus */
+.filters-form select:hover,
+.filters-form input[type="number"]:hover {
+  background: #FFE8BE;
+  border-color: #F7DD7D;
+}
+
+.filters-form select:focus,
+.filters-form input[type="number"]:focus {
+  outline: none;
+  border-color: #427AB5;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(66, 122, 181, 0.15);
+}
+
+/* Supprime les flèches natives du input number */
+.filters-form input[type="number"]::-webkit-inner-spin-button,
+.filters-form input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.filters-form input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* 3. BOUTONS */
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.btn-search,
+.btn-reset {
+  height: 46px;
+  padding: 0 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* Bouton Rechercher */
+.btn-search {
+  background: #427AB5;
+  color: #ffffff;
+  min-width: 130px;
+}
+
+.btn-search:hover {
+  background: #406AAF;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(64, 106, 175, 0.25);
+}
+
+.btn-search:active {
+  transform: translateY(0);
+}
+
+/* Bouton Reset */
+.btn-reset {
+  background: #FFE8BE;
+  color: #406AAF;
+  width: 46px;
+  min-width: auto;
+  padding: 0;
+  font-size: 1.15rem;
+}
+
+.btn-reset:hover {
+  background: #F7DD7D;
+  color: #111827;
+  transform: rotate(-180deg);
+}
+
+/* 4. RESPONSIVE */
+@media (max-width: 768px) {
+  .filters-form {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+    padding: 1rem;
+  }
+
+  .filters-form select,
+  .filters-form input[type="number"],
+  .btn-search,
+  .btn-reset {
+    width: 100%;
+    min-width: auto;
+    height: 48px; /* Zone tactile optimisée */
+  }
+
+  .actions {
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+
+  .btn-search { flex: 2; }
+  .btn-reset { flex: 1; }
+}
+
+/* 5. ACCESSIBILITÉ & COMPATIBILITÉ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #427AB5;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Correction visuelle pour les selects désactivés */
+.filters-form select:disabled,
+.filters-form input:disabled {
+  background: #e5e7eb;
+  color: #6b7280;
+  cursor: not-allowed;
+  opacity: 0.7;
+}

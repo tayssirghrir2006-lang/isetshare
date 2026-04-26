@@ -1,0 +1,145 @@
+/* =========================================
+   GLOBAL STYLES - ISET SHARE TN
+   Palette : #427AB5 | #406AAF | #F7DD7D | #FFE8BE
+   ========================================= */
+
+/* 1. RESET & BASE */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 2. LAYOUT PRINCIPAL */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.content {
+  flex: 1;
+  padding: 0;
+  width: 100%;
+}
+
+/* 3. ANIMATIONS */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+/* Application des animations aux sections */
+.hero {
+  animation: fadeIn 0.7s ease-out;
+}
+
+.features {
+  animation: fadeInUp 0.7s ease-out 0.15s both;
+}
+
+.how-it-works {
+  animation: fadeInUp 0.7s ease-out 0.3s both;
+}
+
+.isets-section {
+  animation: fadeInUp 0.7s ease-out 0.45s both;
+}
+
+/* Animation subtile pour les éléments interactifs */
+.btn-primary:hover,
+.feature-card:hover,
+.iset-badge:hover {
+  animation: pulseSoft 1.5s ease-in-out;
+}
+
+/* 4. SCROLL & ACCESSIBILITÉ */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Compense la hauteur du header fixe */
+}
+
+/* Focus visible pour la navigation clavier */
+:focus-visible {
+  outline: 2px solid #427AB5;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Réduction des animations si préférée par l'utilisateur */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 5. UTILITAIRES DE COULEUR (optionnel) */
+.text-primary { color: #427AB5; }
+.text-secondary { color: #406AAF; }
+.text-accent { color: #F7DD7D; }
+.text-light { color: #FFE8BE; }
+
+.bg-primary { background-color: #427AB5; }
+.bg-secondary { background-color: #406AAF; }
+.bg-accent { background-color: #F7DD7D; }
+.bg-light { background-color: #FFE8BE; }
+
+/* 6. CORRECTIONS NAVIGATEUR */
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Supprime le délai de 300ms sur mobile pour les taps */
+@media (pointer: coarse) {
+  a, button, [role="button"] {
+    touch-action: manipulation;
+  }
+}

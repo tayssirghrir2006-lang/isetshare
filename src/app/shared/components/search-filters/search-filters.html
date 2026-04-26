@@ -1,0 +1,10 @@
+<form [formGroup]="form" class="filters-form">
+  <select formControlName="isetId"><option value="">Tous les ISET</option><option *ngFor="let i of config.isets" [value]="i.toLowerCase()">{{i}}</option></select>
+  <select formControlName="department"><option value="">Départements</option><option *ngFor="let d of config.departments" [value]="d">{{d}}</option></select>
+  <select formControlName="type"><option value="">Types</option><option *ngFor="let t of config.types" [value]="t">{{t}}</option></select>
+  <input type="number" formControlName="year" placeholder="Année">
+  <div class="actions">
+    <button type="button" class="btn-search" (click)="onSearch()">Rechercher</button>
+    <button type="button" class="btn-reset" (click)="reset()">↺</button>
+  </div>
+</form>

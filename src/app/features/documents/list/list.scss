@@ -1,0 +1,352 @@
+/* =========================================
+   BIBLIOTHÈQUE DE DOCUMENTS - ISET SHARE TN
+   Palette : #427AB5 | #406AAF | #F7DD7D | #FFE8BE
+   Aucune variable CSS - valeurs en dur
+   ========================================= */
+
+/* 1. TITRE DE PAGE */
+.page-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  color: #427AB5;
+  margin: 2rem 0 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 3px solid #F7DD7D;
+  display: inline-block;
+  position: relative;
+}
+
+.page-title::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: #427AB5;
+  border-radius: 2px;
+}
+
+/* 2. CONTENEUR DU TABLEAU */
+.table-container {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(64, 106, 175, 0.08);
+  overflow: hidden;
+  margin-bottom: 2rem;
+  border: 1px solid #e5e7eb;
+}
+
+/* 3. TABLEAU */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+thead {
+  background: linear-gradient(135deg, #427AB5 0%, #406AAF 100%);
+  color: #ffffff;
+}
+
+thead th {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+tbody tr:hover {
+  background: #FFE8BE;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+td {
+  padding: 1rem 1.25rem;
+  vertical-align: middle;
+}
+
+/* Titre du document */
+td:first-child {
+  font-weight: 600;
+  color: #111827;
+  min-width: 220px;
+}
+
+.text-muted {
+  color: #6b7280;
+  font-size: 0.8rem;
+  font-weight: 400;
+  display: block;
+  margin-top: 0.25rem;
+}
+
+/* Colonnes spécifiques */
+td:nth-child(2),
+td:nth-child(3),
+td:nth-child(4) {
+  color: #4b5563;
+  font-weight: 500;
+}
+
+/* Année */
+td:nth-child(4) {
+  background: #f8fafc;
+  border-radius: 6px;
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+/* 4. BADGE DE STATUT (pour app-status-badge) */
+app-status-badge,
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Variantes de statut - à adapter selon la logique de votre composant */
+app-status-badge[status="validated"],
+.status-badge.validated {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+app-status-badge[status="pending"],
+.status-badge.pending {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+app-status-badge[status="rejected"],
+.status-badge.rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+
+/* 5. BOUTON TÉLÉCHARGER */
+.btn-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  background: #427AB5;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-download:hover {
+  background: #406AAF;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(64, 106, 175, 0.2);
+}
+
+.btn-download:active {
+  transform: translateY(0);
+}
+
+/* Icône de téléchargement animée */
+.btn-download::before {
+  content: '⬇';
+  transition: transform 0.2s ease;
+}
+
+.btn-download:hover::before {
+  transform: translateY(2px);
+}
+
+/* 6. ÉTAT VIDE */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #6b7280;
+  font-size: 1.1rem;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 2px dashed #e5e7eb;
+}
+
+.empty-state::before {
+  content: '📁';
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.6;
+}
+
+/* 7. PAGINATION */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(64, 106, 175, 0.06);
+  border: 1px solid #e5e7eb;
+}
+
+.pagination button {
+  padding: 0.6rem 1.25rem;
+  background: #427AB5;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: #406AAF;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(64, 106, 175, 0.2);
+}
+
+.pagination button:disabled {
+  background: #d1d5db;
+  color: #6b7280;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.pagination span {
+  color: #4b5563;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0 0.5rem;
+}
+
+/* 8. RESPONSIVE - TABLEAU SCROLLABLE */
+@media (max-width: 1024px) {
+  .table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  table {
+    min-width: 700px; /* Force le scroll horizontal sur petit écran */
+  }
+  
+  td:nth-child(4) {
+    display: inline; /* Annule le style "badge" sur mobile */
+    background: none;
+    padding: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-title {
+    margin: 1.5rem 0 1rem;
+    font-size: 1.4rem;
+  }
+  
+  thead th,
+  td {
+    padding: 0.85rem 0.75rem;
+    font-size: 0.9rem;
+  }
+  
+  .btn-download {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+  }
+  
+  .pagination {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  
+  .pagination span {
+    order: 3;
+    width: 100%;
+    text-align: center;
+    margin-top: 0.5rem;
+  }
+}
+
+/* 9. ACCESSIBILITÉ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #427AB5;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Focus sur les éléments interactifs du tableau */
+.btn-download:focus-visible,
+.pagination button:focus-visible {
+  outline-color: #F7DD7D;
+  outline-width: 3px;
+}
+
+/* 10. UTILITAIRES ANGULAR */
+/* Pour gérer les états dynamiques si nécessaire */
+[hidden] {
+  display: none !important;
+}
+
+/* Animation d'apparition des lignes */
+@keyframes fadeInRow {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+tbody tr {
+  animation: fadeInRow 0.3s ease-out forwards;
+}
+
+/* Délai en cascade pour chaque ligne */
+tbody tr:nth-child(1) { animation-delay: 0.05s; }
+tbody tr:nth-child(2) { animation-delay: 0.1s; }
+tbody tr:nth-child(3) { animation-delay: 0.15s; }
+tbody tr:nth-child(4) { animation-delay: 0.2s; }
+tbody tr:nth-child(5) { animation-delay: 0.25s; }
+tbody tr:nth-child(n+6) { animation-delay: 0.3s; }

@@ -1,0 +1,25 @@
+<h2 class="page-title">Bibliothèque de documents</h2>
+<app-search-filters (filterChange)="onFilterChange($event)"></app-search-filters>
+
+<div class="table-container" *ngIf="documents.length; else empty">
+  <table>
+    <thead><tr><th>Titre</th><th>ISET</th><th>Type</th><th>Année</th><th>Statut</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let doc of documents">
+        <td>{{ doc.title }} <br><small class="text-muted">{{ doc.fileName }}</small></td>
+        <td>{{ doc.isetId | uppercase }}</td>
+        <td>{{ doc.type }}</td>
+        <td>{{ doc.year }}</td>
+        <td><app-status-badge [status]="doc.status"></app-status-badge></td>
+        <td><a [href]="doc.fileUrl" download class="btn-download">Télécharger</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<ng-template #empty><p class="empty-state">Aucun document validé trouvé.</p></ng-template>
+
+<div class="pagination" *ngIf="total > limit">
+  <button [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">← Précédent</button>
+  <span>Page {{ currentPage }} / {{ Math.ceil(total / limit) }}</span>
+  <button [disabled]="currentPage * limit >= total" (click)="changePage(currentPage + 1)">Suivant →</button>
+</div>

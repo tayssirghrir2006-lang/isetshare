@@ -1,0 +1,80 @@
+<header class="main-header" [class.scrolled]="isScrolled">
+  <div class="header-container">
+    
+    <!-- Logo Section -->
+    <div class="logo-section">
+      <a routerLink="/home" class="logo-link">
+        <div class="logo-text">
+          <h1>ISET Share <span class="highlight">TN</span></h1>
+        </div>
+      </a>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="main-nav" [class.active]="isMenuOpen">
+      <div class="nav-links">
+        
+        <!-- Liens publics -->
+        <a routerLink="/home" routerLinkActive="active" class="nav-link">
+          <span>Accueil</span>
+        </a>
+
+        <!-- Liens affichés si utilisateur CONNECTÉ -->
+        <ng-container *ngIf="authService.user$ | async as user">
+          
+          <a routerLink="/documents/list" routerLinkActive="active" class="nav-link">
+            <span>Documents</span>
+          </a>
+          <a routerLink="/documents/upload" routerLinkActive="active" class="nav-link">
+            <span>Déposer</span>
+          </a>
+
+          <!-- Lien Admin uniquement si role ADMIN -->
+          <a *ngIf="user.role === 'ADMIN'" 
+             routerLink="/admin/dashboard" 
+             routerLinkActive="active" 
+             class="nav-link btn-admin">
+            <span>Admin</span>
+          </a>
+
+          <!-- User Menu avec VRAIES infos -->
+          <div class="user-menu">
+            <div class="user-info">
+              <div class="user-avatar" title="{{ user.firstName }} {{ user.lastName }}">
+                {{ getInitials(user.firstName, user.lastName) }}
+              </div>
+              <div class="user-details">
+                <!-- Affiche : Mohamed Ben Ali (et non "Étudiant Test") -->
+                <span class="user-name">{{ user.firstName }} {{ user.lastName | uppercase }}</span>
+                <!-- Affiche l'ISET réel avec formatage propre -->
+                <span class="user-iset">ISET {{ user.isetId }}</span>
+              </div>
+            </div>
+            <button (click)="authService.logout()" class="btn-logout" title="Déconnexion">
+              <span class="icon-logout">↗</span>
+            </button>
+          </div>
+        </ng-container>
+
+        <!-- Liens affichés si NON connecté -->
+        <ng-container *ngIf="!(authService.user$ | async)">
+          <a routerLink="/auth/login" routerLinkActive="active" class="nav-link btn-login">
+            <span>Connexion</span>
+          </a>
+          <a routerLink="/auth/register" routerLinkActive="active" class="nav-link btn-login">
+            <span>Inscription</span>
+          </a>
+        </ng-container>
+
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+</header>

@@ -1,0 +1,127 @@
+<div class="auth-container">
+  <div class="auth-card">
+      <h2>Inscription</h2>
+      <p>Créez votre compte étudiant</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">
+            Prénom
+          </label>
+          <input 
+            type="text" 
+            id="firstName" 
+            formControlName="firstName" 
+            placeholder="Votre prénom"
+            [class.error]="form.get('firstName')?.invalid && form.get('firstName')?.touched"
+          >
+          <div *ngIf="form.get('firstName')?.invalid && form.get('firstName')?.touched" class="error-message">
+            Le prénom est obligatoire
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">
+            Nom
+          </label>
+          <input 
+            type="text" 
+            id="lastName" 
+            formControlName="lastName" 
+            placeholder="Votre nom"
+            [class.error]="form.get('lastName')?.invalid && form.get('lastName')?.touched"
+          >
+          <div *ngIf="form.get('lastName')?.invalid && form.get('lastName')?.touched" class="error-message">
+            Le nom est obligatoire
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">
+          Email
+        </label>
+        <input 
+          type="email" 
+          id="email" 
+          formControlName="email" 
+          placeholder="etudiant@iset.tn"
+          [class.error]="form.get('email')?.invalid && form.get('email')?.touched"
+        >
+        <div *ngIf="form.get('email')?.invalid && form.get('email')?.touched" class="error-message">
+          <span *ngIf="form.get('email')?.errors?.['required']">L'email est obligatoire</span>
+          <span *ngIf="form.get('email')?.errors?.['email']">Veuillez entrer un email valide</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="isetId">
+          ISET d'affectation
+        </label>
+        <select 
+          id="isetId" 
+          formControlName="isetId"
+          [class.error]="form.get('isetId')?.invalid && form.get('isetId')?.touched"
+        >
+          <option value="" disabled>Sélectionnez votre ISET</option>
+          <option *ngFor="let iset of isets" [value]="iset.toLowerCase()">{{ iset }}</option>
+        </select>
+        <div *ngIf="form.get('isetId')?.invalid && form.get('isetId')?.touched" class="error-message">
+          Veuillez sélectionner votre ISET
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">
+          Mot de passe
+        </label>
+        <input 
+          type="password" 
+          id="password" 
+          formControlName="password" 
+          placeholder="Min. 6 caractères"
+          [class.error]="form.get('password')?.invalid && form.get('password')?.touched"
+        >
+        <div *ngIf="form.get('password')?.invalid && form.get('password')?.touched" class="error-message">
+          <span *ngIf="form.get('password')?.errors?.['required']">Le mot de passe est obligatoire</span>
+          <span *ngIf="form.get('password')?.errors?.['minlength']">Le mot de passe doit contenir au moins 6 caractères</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">
+          Confirmer le mot de passe
+        </label>
+        <input 
+          type="password" 
+          id="confirmPassword" 
+          formControlName="confirmPassword" 
+          placeholder="••••••••"
+          [class.error]="form.get('confirmPassword')?.invalid && form.get('confirmPassword')?.touched"
+        >
+        <div *ngIf="form.get('confirmPassword')?.invalid && form.get('confirmPassword')?.touched" class="error-message">
+          La confirmation est obligatoire
+        </div>
+      </div>
+
+      <div *ngIf="error" class="alert-error">
+         {{ error }}
+      </div>
+
+      <button 
+        type="submit" 
+        [disabled]="isLoading || form.invalid" 
+        class="btn-submit"
+      >
+        <span *ngIf="isLoading" class="spinner"></span>
+        <span *ngIf="!isLoading">S'inscrire</span>
+        <span *ngIf="isLoading">Inscription en cours...</span>
+      </button>
+
+      <div class="auth-footer">
+        <p>Déjà un compte ? <a routerLink="/auth/login" class="link">Se connecter</a></p>
+      </div>
+    </form>
+  </div>
+</div>
